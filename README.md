@@ -2,6 +2,8 @@
 
 Reads and writes NFC tags on the PC with the ST board **MB1054A** (STM32F103CB and CR95HF). The Windows program finds the board by itself, reads a tag as soon as it is placed on it and shows it in hex. Changed values can be written back, whole tags can be saved and cloned.
 
+![NfcStReader: the whole window](docs/images/hauptfenster.png)
+
 ## Key points
 
 - Read and write: ISO 15693 and NTAG/Ultralight
