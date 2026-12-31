@@ -1,18 +1,18 @@
 # NfcStReader
 
-Liest und beschreibt NFC-Tags am PC mit dem ST-Board **MB1054A** (STM32F103CB und CR95HF). Das Windows-Programm findet das Board selbst, liest einen aufgelegten Tag sofort ein und zeigt ihn in Hex. Geänderte Werte lassen sich zurückschreiben, ganze Tags speichern und klonen.
+Reads and writes NFC tags on the PC with the ST board **MB1054A** (STM32F103CB and CR95HF). The Windows program finds the board by itself, reads a tag as soon as it is placed on it and shows it in hex. Changed values can be written back, whole tags can be saved and cloned.
 
-## Kurz gesagt
+## Key points
 
-- Lesen und Schreiben: ISO 15693 und NTAG/Ultralight
-- Nur die Kennung (UID): MIFARE Classic, 14443A Typ 4, 14443B und FeliCa
-- Herstellerdaten und Konfiguration sind gegen Überschreiben gesperrt
+- Read and write: ISO 15693 and NTAG/Ultralight
+- Identifier (UID) only: MIFARE Classic, 14443A type 4, 14443B and FeliCa
+- Manufacturer data and configuration are protected against overwriting
 
-## Aufbau
+## Structure
 
-| Ordner | Inhalt |
+| Folder | Content |
 |---|---|
-| [`nfc-cr95hf/firmware`](nfc-cr95hf/firmware) | Firmware für den STM32F103CB (libopencm3) |
-| [`nfc-cr95hf/pc`](nfc-cr95hf/pc) | Windows-Programm (.NET, WinForms) |
+| [`nfc-cr95hf/firmware`](nfc-cr95hf/firmware) | Firmware for the STM32F103CB (libopencm3) |
+| [`nfc-cr95hf/pc`](nfc-cr95hf/pc) | Windows program (.NET, WinForms) |
 
-Bauen, Flashen und Bedienung: [nfc-cr95hf/README.md](nfc-cr95hf/README.md). Branch-Namen: [docs/branch-naming-setup.md](docs/branch-naming-setup.md).
+Building, flashing and use: [nfc-cr95hf/README.md](nfc-cr95hf/README.md). Branch names: [docs/branch-naming-setup.md](docs/branch-naming-setup.md).
