@@ -1,14 +1,18 @@
 # NfcStReader
 
-PC-Software und STM32-Firmware für das ST-Board **MB1054A** (STM32F103CB + CR95HF)
-zum Lesen und Beschreiben von NFC-Tags.
+Liest und beschreibt NFC-Tags am PC mit dem ST-Board **MB1054A** (STM32F103CB und CR95HF). Das Windows-Programm findet das Board selbst, liest einen aufgelegten Tag sofort ein und zeigt ihn in Hex. Geänderte Werte lassen sich zurückschreiben, ganze Tags speichern und klonen.
 
-Das Projekt liegt im Ordner [`nfc-cr95hf/`](nfc-cr95hf/README.md):
+## Kurz gesagt
 
-- `firmware/` – STM32F103CB als USB-CDC-zu-SPI-Brücke zum CR95HF (libopencm3).
-- `pc/` – .NET-WinForms-Programm: Tag lesen, anzeigen, bearbeiten, zurückschreiben, klonen.
+- Lesen und Schreiben: ISO 15693 und NTAG/Ultralight
+- Nur die Kennung (UID): MIFARE Classic, 14443A Typ 4, 14443B und FeliCa
+- Herstellerdaten und Konfiguration sind gegen Überschreiben gesperrt
 
-## Branch-Benennung
+## Aufbau
 
-Neue Branches zweistufig `präfix/name` (klein), siehe [docs/branch-naming-setup.md](docs/branch-naming-setup.md).
-Nach dem Klonen einmalig `git config core.hooksPath .githooks` ausführen (oder `tools/git_hooks_einrichten.bat`).
+| Ordner | Inhalt |
+|---|---|
+| [`nfc-cr95hf/firmware`](nfc-cr95hf/firmware) | Firmware für den STM32F103CB (libopencm3) |
+| [`nfc-cr95hf/pc`](nfc-cr95hf/pc) | Windows-Programm (.NET, WinForms) |
+
+Bauen, Flashen und Bedienung: [nfc-cr95hf/README.md](nfc-cr95hf/README.md). Branch-Namen: [docs/branch-naming-setup.md](docs/branch-naming-setup.md).
