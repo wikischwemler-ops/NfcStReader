@@ -1,32 +1,32 @@
-# CR95HF NFC-Tool (MB1054A)
+# CR95HF NFC tool (MB1054A)
 
-- `firmware/` – STM32F103CB als USB-CDC-zu-SPI-Brücke zum CR95HF (libopencm3).
-- `pc/` – WinForms-Programm: Tag lesen, als Hex anzeigen, geänderte Blöcke zurückschreiben.
+- `firmware/` – STM32F103CB as a USB CDC to SPI bridge to the CR95HF (libopencm3).
+- `pc/` – WinForms program: read a tag, show it as hex, write changed blocks back.
 
-Unterstützt: ISO 15693 und NTAG/Ultralight (Lesen und Schreiben), MIFARE Classic, 14443A Typ 4, 14443B und FeliCa (nur UID).
+Supported: ISO 15693 and NTAG/Ultralight (read and write), MIFARE Classic, 14443A type 4, 14443B and FeliCa (UID only).
 
-## Firmware bauen und flashen
+## Build and flash the firmware
 
-Benötigt: Arm GNU Toolchain, `make` und Git-Bash (libopencm3 wird beim ersten Build geklont).
+You need the Arm GNU Toolchain, `make` and Git Bash (libopencm3 is cloned on the first build).
 
 ```bash
 cd nfc-cr95hf/firmware && make && make flash
 ```
 
-Ermittelt am Board: USB-Pull-up über PB0 (aktiv low), CR95HF an SPI1 (PA4 NSS, PA5–7). Den Pin für das Wecksignal (IRQ_IN) findet die Firmware beim Start selbst (Befehl `F1` meldet die gefundene Verbindung). Getestet mit einer MIFARE Ultralight EV1: Lesen und Schreiben funktionieren.
+Determined on the board: USB pull-up through PB0 (active low), CR95HF on SPI1 (PA4 NSS, PA5–7). The firmware finds the pin for the wake-up signal (IRQ_IN) itself at the start (command `F1` reports the connection found). Tested with a MIFARE Ultralight EV1: reading and writing work.
 
-Test über die Kommandozeile (`--write` ändert den letzten Nutzerblock und stellt ihn wieder her):
+Test on the command line (`--write` changes the last user block and restores it):
 
 ```bash
-nfc-cr95hf/pc/bin/Debug/net10.0-windows/Cr95hfTool.exe --write          # Port wird automatisch erkannt, optional COMx angeben
+nfc-cr95hf/pc/bin/Debug/net10.0-windows/Cr95hfTool.exe --write          # the port is detected automatically, optionally give COMx
 ```
 
-## PC-Software
+## PC software
 
 ```bash
 dotnet run --project nfc-cr95hf/pc
 ```
 
-Das Programm findet das MB1054A selbst (USB-Kennung 0483:5740) und verbindet sich, auch nach erneutem Einstecken. Ein aufgelegter Tag wird automatisch gelesen und mit einer kurzen Animation angezeigt. Danach Hex-Werte ändern und **Zurückschreiben**. Grau markierte Blöcke (Herstellerdaten und Konfiguration) sind gesperrt.
+The program finds the MB1054A itself (USB ID 0483:5740) and connects, also after plugging it in again. A tag placed on it is read automatically and shown with a short animation. Then change hex values and press **Zurückschreiben** (write back). Blocks marked grey (manufacturer data and configuration) are locked.
 
-**Klonen:** Quell-Tag auflegen, **Speichern…** (Textdatei `*.nfc`), Ziel-Tag auflegen, **Klonen aus Datei…**. Geschrieben werden nur die beschreibbaren Blöcke des Ziel-Tags; UID und Konfiguration bleiben unverändert.
+**Cloning:** place the source tag, **Speichern…** (save; text file `*.nfc`), place the target tag, **Klonen aus Datei…** (clone from file). Only the writable blocks of the target tag are written; UID and configuration stay unchanged.
